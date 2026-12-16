@@ -17,7 +17,7 @@ jobs:
       - name: Validate specifications
         run: openspec validate --all --strict --no-interactive --json
   core:
-    runs-on: macos-15
+    runs-on: macarm-macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: maxim-lobanov/setup-xcode@v1
@@ -32,7 +32,7 @@ jobs:
       - name: Verify framework privacy manifest
         run: test -f /tmp/JXPhotoBrowserDerivedData/Build/Products/Debug-iphoneos/JXPhotoBrowser.framework/PrivacyInfo.xcprivacy
   behavior:
-    runs-on: macos-15
+    runs-on: macarm-macos-15
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -54,7 +54,7 @@ jobs:
             /tmp/PhotoBrowser-Validation/*.log
             /tmp/PhotoBrowser-Validation/*.xcresult
   integrations:
-    runs-on: macos-15
+    runs-on: macarm-macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: maxim-lobanov/setup-xcode@v1
